@@ -1,12 +1,45 @@
-# React + Vite
+# Sports Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a Next.js 14 (App Router) project. The frontend remains the same as before; the backend has been prepared to use MongoDB instead of Firebase.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Install dependencies
 
-## Expanding the ESLint configuration
+```bash
+npm install
+# or
+yarn
+# or
+pnpm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Create an `.env` file at the project root and set your MongoDB connection string:
+
+```bash
+MONGODB_URI="your-mongodb-connection-string"
+```
+
+You can use MongoDB Atlas or a local MongoDB instance. The app will read `MONGODB_URI` at runtime.
+
+## MongoDB Utilities
+
+- Connection utility: `src/lib/mongodb.ts`
+- Example health check route: `src/app/api/health/route.ts`
+
+You can verify connectivity by starting the dev server and visiting:
+
+```
+GET /api/health
+```
+
+It should return `{ ok: true }` when the `MONGODB_URI` is set correctly.
+
+## Frontend
+
+The UI routes live under `src/app/`. Start with `src/app/page.tsx`.
+
+## Notes
+
+- All Firebase-specific references have been removed from the codebase. If you still see Firebase hosting/config files (e.g. `.firebaserc`, `apphosting.yaml`, or any `docs/` related to Firebase), you may delete them from your project if you are no longer using Firebase hosting.
+
